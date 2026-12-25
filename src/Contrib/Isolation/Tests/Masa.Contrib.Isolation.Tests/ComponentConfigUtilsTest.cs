@@ -21,7 +21,7 @@ public class ComponentConfigUtilsTest
             ComponentConfigUtils.GetComponentConfigs<ConnectionStrings>(serviceProvider, string.Empty, ConnectionStrings.DEFAULT_SECTION);
         Assert.IsNotNull(dbConnectionOptions);
         Assert.AreEqual(1, dbConnectionOptions.Count);
-        Assert.AreEqual("server=localhost;uid=sa;pwd=P@ssw0rd;database=identity;",
+        Assert.AreEqual("data source=test;",
             dbConnectionOptions[0].Data.DefaultConnection);
 
         var appConfig = ComponentConfigUtils.GetComponentConfigs<AppConfig>(serviceProvider, string.Empty, nameof(AppConfig));
